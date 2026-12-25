@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { getCurrentUser, logout, type User} from './api'
+import { Navigate, Route, Routes } from 'react-router'
 import LoginPage from './LoginPage'
+import HomePage from './HomePage'
 import './App.css'
 
 function App() {
@@ -11,13 +13,20 @@ function App() {
   }, []);
 
   if(user === undefined) { return <p>Loading</p>; }
-  if(!user) { return <LoginPage onSignedIn={() => getCurrentUser().then(setUser)} />; }
 
   return (
-    <main>
-      <h1>Welcome, {user.email} </h1>
-      <button onClick={() => logout().then(() => setUser(null))}>Logout</button>
-    </main>
+    <Routes>
+      <Route
+        path="/"
+        element={<HomePage user={user} onLogout={() => logout().then(() => setUser(null))} />}
+      />
+      <Route
+        path="/login"
+        element={
+          user ? <Navigate to="/" replace />
+          : <LoginPage onSignedIn={() => getCurrentUser().then(setUser)} />
+        } />
+    </Routes>
   )
 
 }
