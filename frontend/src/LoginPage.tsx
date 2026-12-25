@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {login, register} from './api'
+import {Container, Anchor, Alert, Stack, Paper, Button, PasswordInput, TextInput, Title} from '@mantine/core';
 
 export default function LoginPage({onSignedIn}: {onSignedIn: () => void}) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -25,36 +26,53 @@ export default function LoginPage({onSignedIn}: {onSignedIn: () => void}) {
   const isLogin = mode === 'login';
 
   return (
-    <main className="login">
-      <h1>{isLogin ? 'Sign in to FurGather' : 'Create an account'}</h1>
-      <form onSubmit={e => {e.preventDefault(); handleSubmit()}}>
-        <label>
-          <span>Email</span>
-          <input type="email" 
-                 value={email}
-                 autoComplete="email"
-                 required
-                 onChange={e => setEmail(e.target.value)} 
-                 disabled={busy}/>
-        </label>
-        <label>
-          <span>Password</span>
-          <input type="password" 
-                 value={password}
-                 autoComplete={isLogin ? 'current-password' : 'new-password'}
-                 required
-                 onChange={e => setPassword(e.target.value)} 
-                 disabled={busy}/>
-        </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" disabled={busy}>{isLogin ? 'Sign in' : 'Create account'}</button>
-        
-      </form>
-      <button type="button" className="link"
-              onClick={() => setMode(isLogin ? 'register' : 'login')}
-              disabled={busy}>
-        {isLogin ? 'Create an account' : 'Already have an account? Sign in'}
-        </button>
-    </main>
+    <Container size={420} py="xl">
+      <Title order={1} ta="center" mb="lg">
+        {isLogin ? 'Sign in to FurGather' : 'Create an account'}
+      </Title>
+    
+      <Paper withBorder shadow="md" p="lg" radius="md">
+        <Stack>
+          <TextInput 
+            label="Email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            disabled={busy}
+            />
+          <PasswordInput
+            label="Password"
+            autoComplete={isLogin ? 'current-password' : 'new-password'}
+            required
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            disabled={busy}
+            />
+            {
+              error && (
+                <Alert color="red" style={{ whiteSpace: 'pre-line' }}>{error}</Alert>
+              )
+            }
+            <Button type="submit" loading={busy} fullWidth onClick={handleSubmit}>
+              {isLogin ? 'Sign in' : 'Create account'}
+            </Button>
+        </Stack>
+      </Paper>
+      
+      <Stack align="center" gap="xs" mt="md">
+        <Anchor 
+          component="button"
+          type="button"
+          color="dimmed"
+          onClick={() => setMode(isLogin ? 'register' : 'login')}
+          disabled={busy}
+          >
+            {isLogin ? "Don't have an account? Create one" : "Already have an account? Sign in"}
+        </Anchor>
+      </Stack>
+
+      </Container>
   )
 }

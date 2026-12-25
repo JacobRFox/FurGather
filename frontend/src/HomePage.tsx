@@ -1,22 +1,29 @@
+import { Button, Container, Group, Text, Title, } from '@mantine/core';
 import { Link } from 'react-router';
-import type { User } from './api'
+import { HeaderMegaMenu } from './components/MegaMenu';
+import type { User } from './api';
 
 type Props = { user: User | null; onLogout: () => void };
 
 export default function HomePage({ user, onLogout }: Props) {
   return (
-    <main>
-      <h1>FurGather</h1>
+    <>
+    <HeaderMegaMenu/>
+    <Container size="md" py="xl">
+      <Group justify="space-between">
+        <Title order={1}>FurGather</Title>
       {
         user ? (
           <>
-            <p>Welcome, {user.email}</p>  
-            <button onClick={onLogout}>Logout</button>
+            <Text>Welcome, {user.email}</Text>  
+            <Button variant="light" onClick={onLogout}>Logout</Button>
           </>
         ) : (
-          <Link to="/login">Sign in</Link>
+          <Button component={Link} to="/login">Sign in</Button>
         )
       }
-    </main>
+      </Group>
+    </Container>
+    </>
   )
 }
