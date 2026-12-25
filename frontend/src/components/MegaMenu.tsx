@@ -28,6 +28,8 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import classes from './HeaderMegaMenu.module.css';
+import type {User} from '../api';
+import { Link } from 'react-router';
 
 const mockdata = [
   {
@@ -62,7 +64,10 @@ const mockdata = [
   },
 ];
 
-export function HeaderMegaMenu() {
+type Props = { user : User | null, onLogOut: () => void, onLogIn: () => void, onSignUp: () => void };
+
+
+export function HeaderMegaMenu({user, onLogOut}: Props) {
   const [drawerOpened, { toggle: toggleDrawer, close: closeDrawer }] = useDisclosure(false);
   const [linksOpened, { toggle: toggleLinks }] = useDisclosure(false);
   const theme = useMantineTheme();
@@ -147,8 +152,19 @@ export function HeaderMegaMenu() {
           </Group>
 
           <Group visibleFrom="sm">
-            <Button variant="default">Log in</Button>
-            <Button>Sign up</Button>
+            
+            {user ? (
+              <>
+              <Text>Hello {user.email} </Text>
+              <Button variant="default" onClick={onLogOut}>Log out</Button>
+              </>
+            ) : ( 
+              <>
+              <Button variant="default" component={Link} to="/login">Log in</Button>
+              <Button>Sign up</Button>
+              </> 
+            )
+            }
           </Group>
 
           <Burger
@@ -194,8 +210,14 @@ export function HeaderMegaMenu() {
           <Divider my="sm" />
 
           <Group justify="center" grow pb="xl" px="md">
-            <Button variant="default">Log in</Button>
+          { user ? (
+            <>
+            <Button variant="default" component={Link} to="/login">Log in</Button>
             <Button>Sign up</Button>
+            </>
+          ) : 
+            ( "Hello {user.username}" ) 
+          }
           </Group>
         </ScrollArea>
       </Drawer>

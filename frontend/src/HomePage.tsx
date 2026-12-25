@@ -8,7 +8,7 @@ type Props = { user: User | null; onLogout: () => void };
 export default function HomePage({ user, onLogout }: Props) {
   return (
     <>
-    <HeaderMegaMenu/>
+    <HeaderMegaMenu user={user} onLogOut={onLogout} onLogIn={() => {}} onSignUp={() => {} }/>
     <Container size="md" py="xl">
       <Group justify="space-between">
         <Title order={1}>FurGather</Title>
