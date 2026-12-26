@@ -91,7 +91,7 @@ export function HeaderMegaMenu({user, onLogOut}: Props) {
   ));
 
   return (
-    <Box pb={120}>
+    <Box pb={0}>
       <header className={classes.header}>
         <Group justify="space-between" h="100%">
           <h1>

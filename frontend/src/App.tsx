@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from 'react-router'
 import LoginPage from './LoginPage'
 import HomePage from './HomePage'
 import './App.css'
+import EventsPage from './EventsPage'
 
 function App() {
   const [user, setUser] = useState<User | null | undefined>(undefined);
@@ -26,6 +27,11 @@ function App() {
           user ? <Navigate to="/" replace />
           : <LoginPage onSignedIn={() => getCurrentUser().then(setUser)} />
         } />
+        <Route 
+          path='/events'
+          element={
+            <EventsPage/>
+          }/>
     </Routes>
   )
 
