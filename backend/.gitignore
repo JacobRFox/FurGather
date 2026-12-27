@@ -1,0 +1,31 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+artifacts/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test results and coverage
+[Tt]est[Rr]esults/
+*.trx
+coverage*.json
+coverage*.xml
+*.coverage
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+
+# Local settings overrides
+appsettings.Local.json
+appsettings.*.local.json
