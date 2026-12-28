@@ -25,7 +25,7 @@ public class AuthController(
     [HttpGet("profile")]
     public async Task<IActionResult> GetProfile(){
         var user = await userManager.GetUserAsync(User);
-        return user is null ? NotFound() : Ok(new { user.UserName, user.Email });
+        return user is null ? NotFound() : Ok(new { user.UserName, user.Email, user.DisplayName, user.ProfilePictureUrl, user.City, user.State, user.Country });
     }
 
     [HttpPut("profile")]

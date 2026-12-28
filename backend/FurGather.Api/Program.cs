@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using FurGather.Api.Data;
 using FurGather.Api.Models;
 using FurGather.Api.Dtos;
+using FurGather.Api.Services.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,10 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
 builder.Services.AddAuthentication();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+if(builder.Environment.IsDevelopment()){
+    builder.Services.AddSingleton<IPhotoStorage, LocalPhotoStorage>();
+}
 
 var app = builder.Build();
 

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FurGather.Api.Tests/FurGather.Api.Tests.csproj" />
+  <Project Path="FurGather.Api/FurGather.Api.csproj" />
+</Solution>

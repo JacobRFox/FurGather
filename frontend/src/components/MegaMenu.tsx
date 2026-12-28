@@ -155,7 +155,7 @@ export function HeaderMegaMenu({user, onLogOut}: Props) {
             
             {user ? (
               <>
-              <Text>Hello {user.email} </Text>
+              <Text>Hello {user.displayName} </Text>
               <Button variant="default" onClick={onLogOut}>Log out</Button>
               </>
             ) : ( 

@@ -7,8 +7,8 @@ namespace FurGather.Api.Models;
 public class Event
 {
     // Host Info
-    public int Id { get; set; } = -1;
-    public int HostId { get; set; } = -1;
+    public int Id { get; set; }
+    public string HostId { get; set; } = null!;
     [DeleteBehavior(DeleteBehavior.Restrict)]
     public ApplicationUser Host { get; set; } = null!;
     
@@ -48,9 +48,9 @@ public enum RsvpStatus
 
 [PrimaryKey(nameof(EventId), nameof(UserId))]
 public class EventRsvp{
-    public int EventId { get; set; } = -1;
+    public int EventId { get; set; }
     public Event Event { get; set; } = null!;
-    public int? UserId { get; set; } // null for anonymous RSVP
+    public string? UserId { get; set; } // null for anonymous RSVP
     public string? RsvpName { get; set; } // null for registered user RSVP
     public ApplicationUser? User { get; set; }
     public RsvpStatus Status { get; set; } = RsvpStatus.Interested;
@@ -59,14 +59,14 @@ public class EventRsvp{
 
 [Index(nameof(EventId))]
 public class EventPhoto{
-    public int Id { get; set; } = -1; 
+    public int Id { get; set; } 
 
     public Event Event { get; set; } = null!;
-    public int EventId { get; set; } = -1;
+    public int EventId { get; set; }
 
     [DeleteBehavior(DeleteBehavior.Restrict)]
     public ApplicationUser UploadedBy { get; set; } = null!;
-    public int UploadedById { get; set; } = -1;
+    public string UploadedById { get; set; } = null!;
    
     public required string StorageKey { get; set; }
     

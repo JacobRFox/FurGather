@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
-import { getCurrentUser, logout, type User} from './api'
+import { getCurrentUser, logout, type Profile} from './api'
 import { Navigate, Route, Routes } from 'react-router'
 import LoginPage from './LoginPage'
 import HomePage from './HomePage'
 import './App.css'
 import EventsPage from './EventsPage'
+import ProfilePage from './ProfilePage'
 
 function App() {
-  const [user, setUser] = useState<User | null | undefined>(undefined);
+  const [user, setUser] = useState<Profile | null | undefined>(undefined);
 
   useEffect(() => {
     getCurrentUser().then(setUser, () => setUser(null));
@@ -31,6 +32,11 @@ function App() {
           path='/events'
           element={
             <EventsPage/>
+          }/>
+          <Route
+          path='/profile'
+          element={
+            <ProfilePage profile={user!} onSaved={()=> getCurrentUser().then(setUser)} />
           }/>
     </Routes>
   )
