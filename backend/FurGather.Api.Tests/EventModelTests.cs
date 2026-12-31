@@ -1,5 +1,5 @@
-using FurGather.Api.Data;
-using FurGather.Api.Models;
+using FurGather.Core.Data;
+using FurGather.Core.Models;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 

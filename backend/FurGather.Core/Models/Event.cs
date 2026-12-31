@@ -1,7 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 
-namespace FurGather.Api.Models;
+namespace FurGather.Core.Models;
 
 [Index(nameof(StartTimeUtc))]
 public class Event

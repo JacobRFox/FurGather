@@ -1,7 +1,5 @@
 using System.Text;
-using FurGather.Api.Services.Storage;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.FileProviders;
+using FurGather.Core.Services.Storage;
 
 namespace FurGather.Api.Tests;
 
@@ -98,7 +96,7 @@ public sealed class LocalPhotoStorageTests : IDisposable
     }
 
     private static LocalPhotoStorage CreateStorage(string contentRoot) =>
-        new(new FakeEnvironment { ContentRootPath = contentRoot });
+        new(Path.Combine(contentRoot, "uploads"));
 
     private static Task SaveAsync(LocalPhotoStorage storage, string content) =>
         storage.SaveAsync(Key, new MemoryStream(Encoding.UTF8.GetBytes(content)), "image/webp", CancellationToken.None);
@@ -116,15 +114,5 @@ public sealed class LocalPhotoStorageTests : IDisposable
     {
         public override Task CopyToAsync(Stream destination, int bufferSize, CancellationToken ct) =>
             throw new IOException("Upload interrupted");
-    }
-
-    private sealed class FakeEnvironment : IWebHostEnvironment
-    {
-        public string ContentRootPath { get; set; } = "";
-        public string WebRootPath { get; set; } = "";
-        public string ApplicationName { get; set; } = "FurGather.Api.Tests";
-        public string EnvironmentName { get; set; } = "Development";
-        public IFileProvider ContentRootFileProvider { get; set; } = new NullFileProvider();
-        public IFileProvider WebRootFileProvider { get; set; } = new NullFileProvider();
     }
 }

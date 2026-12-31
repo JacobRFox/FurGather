@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using FurGather.Api.Data;
-using FurGather.Api.Models;
+using FurGather.Core.Data;
+using FurGather.Core.Models;
 using FurGather.Api.Dtos;
-using FurGather.Api.Services.Storage;
+using FurGather.Core.Services.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +20,8 @@ builder.Services.AddAuthentication();
 builder.Services.AddOpenApi();
 
 if(builder.Environment.IsDevelopment()){
-    builder.Services.AddSingleton<IPhotoStorage, LocalPhotoStorage>();
+    builder.Services.AddSingleton<IPhotoStorage>(
+        new LocalPhotoStorage(Path.Combine(builder.Environment.ContentRootPath, "uploads")));
 }
 
 var app = builder.Build();

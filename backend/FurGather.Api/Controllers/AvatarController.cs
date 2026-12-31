@@ -1,6 +1,6 @@
-using FurGather.Api.Models;
-using FurGather.Api.Services.Storage;
-using ImageMagick;
+using FurGather.Core.Models;
+using FurGather.Core.Services.Images;
+using FurGather.Core.Services.Storage;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -18,39 +18,13 @@ public class AvatarController(UserManager<ApplicationUser> users, IPhotoStorage 
         var user = await users.GetUserAsync(User);
         if (user is null) return NotFound();
 
-        MagickFormat? format = file.ContentType switch{
-            "image/jpeg" => MagickFormat.Jpeg,
-            "image/png" => MagickFormat.Png,
-            "image/webp" => MagickFormat.WebP,
-            _ => null
-        };
-        if(format is null){
-            return BadRequest("Invalid file type. Only JPEG, PNG, and WebP are allowed.");
-        }
-
+        await using var input = file.OpenReadStream();
         using var output = new MemoryStream();
         try{
-            var settings = new MagickReadSettings{
-                Format = format.Value
-            };
-            await using var input = file.OpenReadStream();
-
-            var info = new MagickImageInfo(input);
-            if(info.Width > 8000 || info.Height > 8000){
-                return BadRequest("Image dimensions exceed the maximum allowed size of 8000x8000 pixels.");
-            }
-            input.Position = 0;
-
-            using var image = new MagickImage(input, settings);
-            image.AutoOrient();
-            image.Resize(new MagickGeometry(512, 512){ FillArea = true });
-            image.Crop(512, 512, Gravity.Center);
-            image.ResetPage();
-            image.Strip();
-            image.Write(output, MagickFormat.WebP);
+            AvatarImage.Process(input, file.ContentType, output);
         }
-        catch (MagickException){
-            return BadRequest("Failed to process the image. Please ensure it is a valid image file.");
+        catch (InvalidImageException ex){
+            return BadRequest(ex.Message);
         }
 
         var guid = Guid.NewGuid();

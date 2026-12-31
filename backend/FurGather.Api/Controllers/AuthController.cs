@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 using FurGather.Api.Dtos;
-using FurGather.Api.Models;
+using FurGather.Core.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;

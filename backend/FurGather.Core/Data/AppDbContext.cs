@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using FurGather.Api.Models;
+using FurGather.Core.Models;
 
-namespace FurGather.Api.Data;
+namespace FurGather.Core.Data;
 
 public class AppDbContext : IdentityDbContext<ApplicationUser>
 {

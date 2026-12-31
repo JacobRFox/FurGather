@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using System.Text.Json;
 using FurGather.Api.Controllers;
-using FurGather.Api.Data;
+using FurGather.Core.Data;
 using FurGather.Api.Dtos;
-using FurGather.Api.Models;
+using FurGather.Core.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;

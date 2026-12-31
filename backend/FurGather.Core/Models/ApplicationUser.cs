@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 
-namespace FurGather.Api.Models
+namespace FurGather.Core.Models
 {
     public enum UserRole
     {

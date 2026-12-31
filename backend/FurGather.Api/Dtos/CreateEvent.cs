@@ -1,4 +1,4 @@
-using FurGather.Api.Models;
+using FurGather.Core.Models;
 
 namespace FurGather.Api.Dtos;
 

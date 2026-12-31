@@ -1,9 +1,9 @@
 
-namespace FurGather.Api.Services.Storage;
+namespace FurGather.Core.Services.Storage;
 
 
-public class LocalPhotoStorage(IWebHostEnvironment env) : IPhotoStorage{
-    private readonly string _root = Path.Combine(env.ContentRootPath, "uploads");
+public class LocalPhotoStorage(string rootPath) : IPhotoStorage{
+    private readonly string _root = Path.GetFullPath(rootPath);
 
     public async Task SaveAsync(string key, Stream content, string contentType, CancellationToken ct){
         var path = Resolve(key);

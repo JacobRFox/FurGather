@@ -1,6 +1,6 @@
-using FurGather.Api.Data;
+using FurGather.Core.Data;
 using FurGather.Api.Dtos;
-using FurGather.Api.Models;
+using FurGather.Core.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FurGather.Api.Controllers;

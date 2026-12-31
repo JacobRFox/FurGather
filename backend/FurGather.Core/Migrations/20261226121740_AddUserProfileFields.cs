@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace FurGather.Api.Migrations;
+namespace FurGather.Core.Migrations;
 
 /// <inheritdoc />
 public partial class _20261226121740_AddUserProfileFields : Migration
