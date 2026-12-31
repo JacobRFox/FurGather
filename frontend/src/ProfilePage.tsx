@@ -1,6 +1,6 @@
 import { useState, type FormEvent} from 'react';
 import { Avatar, FileButton, Alert, Button, Container, Paper, Stack, TextInput, Title } from '@mantine/core';
-import { updateProfile, uploadAvatar, type Profile} from './api'
+import { updateProfile, uploadAvatar, type Profile} from './api/auth'
 
 type Props = { profile: Profile, onSaved: () => Promise<void>} 
 

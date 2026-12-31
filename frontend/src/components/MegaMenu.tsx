@@ -27,7 +27,7 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import classes from './HeaderMegaMenu.module.css';
-import type {Profile} from '../api';
+import type {Profile} from '../api/auth';
 import { Link } from 'react-router';
 
 const mockdata = [

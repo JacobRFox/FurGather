@@ -1,6 +1,6 @@
 import { Grid, Container, Skeleton, SimpleGrid, } from '@mantine/core';
 import { HeaderMegaMenu } from './components/MegaMenu';
-import type { Profile } from './api';
+import type { Profile } from './api/auth';
 import { HeroContentLeft } from './components/HeroHeader';
 
 type Props = { user: Profile | null; onLogout: () => void };

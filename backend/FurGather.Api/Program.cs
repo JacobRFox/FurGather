@@ -5,6 +5,8 @@ using FurGather.Core.Data;
 using FurGather.Core.Models;
 using FurGather.Api.Dtos;
 using FurGather.Core.Services.Storage;
+using FurGather.Core.Services.Interfaces;
+using FurGather.Core.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +24,8 @@ builder.Services.AddOpenApi();
 if(builder.Environment.IsDevelopment()){
     builder.Services.AddSingleton<IPhotoStorage>(
         new LocalPhotoStorage(Path.Combine(builder.Environment.ContentRootPath, "uploads")));
+
+    builder.Services.AddScoped<IEventsService, EventsService>();
 }
 
 var app = builder.Build();

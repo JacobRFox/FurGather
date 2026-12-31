@@ -1,5 +1,5 @@
 import {useState} from 'react';
-import {login, register} from './api'
+import {login, register} from './api/auth'
 import {Container, Anchor, Alert, Stack, Paper, Button, PasswordInput, TextInput, Title} from '@mantine/core';
 
 export default function LoginPage({onSignedIn}: {onSignedIn: () => void}) {

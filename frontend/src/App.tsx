@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { getCurrentUser, logout, type Profile} from './api'
+import { getCurrentUser, logout, type Profile} from './api/auth'
 import { Navigate, Route, Routes } from 'react-router'
 import LoginPage from './LoginPage'
 import HomePage from './HomePage'

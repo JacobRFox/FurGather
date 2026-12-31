@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226121740_AddUserProfileFields";
+    public override string LastMigrationId => "20261231214423_AddEvents";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -102,6 +102,137 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("UserNameIndex");
 
                 b.ToTable("AspNetUsers");
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.Event", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Address")
+                    .HasColumnType("TEXT");
+
+                b.Property<int?>("Capacity")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("City")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Country")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Description")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime?>("EndTimeUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("HostId")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<double?>("Latitude")
+                    .HasColumnType("REAL");
+
+                b.Property<double?>("Longitude")
+                    .HasColumnType("REAL");
+
+                b.Property<int?>("MinimumAge")
+                    .HasColumnType("INTEGER");
+
+                b.Property<DateTime?>("StartTimeUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("State")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("VenueName")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Zip")
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("HostId");
+
+                b.HasIndex("StartTimeUtc");
+
+                b.ToTable("Events");
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.EventPhoto", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("AltText")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("EventId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("Height")
+                    .HasColumnType("INTEGER");
+
+                b.Property<int>("SortOrder")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("StorageKey")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("UploadedById")
+                    .IsRequired()
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Width")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("Id");
+
+                b.HasIndex("EventId");
+
+                b.HasIndex("UploadedById");
+
+                b.ToTable("EventPhotos");
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.EventRsvp", b =>
+            {
+                b.Property<int>("EventId")
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("UserId")
+                    .HasColumnType("TEXT");
+
+                b.Property<DateTime>("CreatedAtUtc")
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("RsvpName")
+                    .HasColumnType("TEXT");
+
+                b.Property<int>("Status")
+                    .HasColumnType("INTEGER");
+
+                b.HasKey("EventId", "UserId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("EventRsvps");
             });
 
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -232,6 +363,55 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("AspNetUserTokens");
             });
 
+        modelBuilder.Entity("FurGather.Core.Models.Event", b =>
+            {
+                b.HasOne("FurGather.Core.Models.ApplicationUser", "Host")
+                    .WithMany()
+                    .HasForeignKey("HostId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Host");
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.EventPhoto", b =>
+            {
+                b.HasOne("FurGather.Core.Models.Event", "Event")
+                    .WithMany("Photos")
+                    .HasForeignKey("EventId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("FurGather.Core.Models.ApplicationUser", "UploadedBy")
+                    .WithMany()
+                    .HasForeignKey("UploadedById")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Event");
+
+                b.Navigation("UploadedBy");
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.EventRsvp", b =>
+            {
+                b.HasOne("FurGather.Core.Models.Event", "Event")
+                    .WithMany("Rsvps")
+                    .HasForeignKey("EventId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("FurGather.Core.Models.ApplicationUser", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Event");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
             {
                 b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -281,6 +461,13 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("FurGather.Core.Models.Event", b =>
+            {
+                b.Navigation("Photos");
+
+                b.Navigation("Rsvps");
             });
 #pragma warning restore 612, 618
     }
