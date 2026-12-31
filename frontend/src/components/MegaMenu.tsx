@@ -16,7 +16,6 @@ import {
   Collapse,
   Divider,
   Drawer,
-  Title,
   Group,
   HoverCard,
   ScrollArea,
@@ -28,7 +27,7 @@ import {
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import classes from './HeaderMegaMenu.module.css';
-import type {User} from '../api';
+import type {Profile} from '../api';
 import { Link } from 'react-router';
 
 const mockdata = [
@@ -64,7 +63,7 @@ const mockdata = [
   },
 ];
 
-type Props = { user : User | null, onLogOut: () => void, onLogIn: () => void, onSignUp: () => void };
+type Props = { user : Profile | null, onLogOut: () => void, onLogIn: () => void, onSignUp: () => void };
 
 
 export function HeaderMegaMenu({user, onLogOut}: Props) {

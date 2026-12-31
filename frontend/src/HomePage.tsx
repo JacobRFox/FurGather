@@ -1,10 +1,9 @@
-import { Button, Stack, Grid, Container, Group, Skeleton, Text, Title, SimpleGrid, } from '@mantine/core';
-import { Link } from 'react-router';
+import { Grid, Container, Skeleton, SimpleGrid, } from '@mantine/core';
 import { HeaderMegaMenu } from './components/MegaMenu';
-import type { User } from './api';
+import type { Profile } from './api';
 import { HeroContentLeft } from './components/HeroHeader';
 
-type Props = { user: User | null; onLogout: () => void };
+type Props = { user: Profile | null; onLogout: () => void };
 
 export default function HomePage({ user, onLogout }: Props) {
   return (
