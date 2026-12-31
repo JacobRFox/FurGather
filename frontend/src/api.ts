@@ -60,3 +60,12 @@ export async function updateProfile(profile: Profile){
 export async function logout(){
   await request('/logout', {method: 'POST'})
 }
+
+export async function uploadAvatar(file: File){
+  const body = new FormData()
+  body.append('file', file)
+  const res = await fetch('/api/avatars', { method: 'POST', body })
+  if(!res.ok) {
+    throw new Error('Failed to upload photo:' + (await res.text()))
+  }
+}

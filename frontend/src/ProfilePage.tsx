@@ -1,6 +1,6 @@
 import { useState, type FormEvent} from 'react';
-import { Alert, Button, Container, Paper, Stack, TextInput, Title } from '@mantine/core';
-import { updateProfile, type Profile} from './api'
+import { Avatar, FileButton, Alert, Button, Container, Paper, Stack, TextInput, Title } from '@mantine/core';
+import { updateProfile, uploadAvatar, type Profile} from './api'
 
 type Props = { profile: Profile, onSaved: () => Promise<void>} 
 
@@ -43,6 +43,17 @@ export default function ProfilePage({profile, onSaved}: Props){
     }
   }
 
+  async function handleAvatar(file: File | null){
+    if(!file) return;
+    setError(null)
+    try{
+      await uploadAvatar(file);
+      await onSaved()
+    } catch(err) {
+      setError('Filed to upload avatar'+ (err instanceof Error ? ': ' + err.message : ''))
+    }
+  }
+
   return (
     <Container size="xs" mt="xl">
       <Paper p="md" shadow="sm">
@@ -51,6 +62,10 @@ export default function ProfilePage({profile, onSaved}: Props){
             <Title order={2}>Profile</Title>
             {error && <Alert color="red">{error}</Alert>}
             {saved && <Alert color="green">Profile saved</Alert>}
+            <Avatar src={form.profilePictureUrl} size={100} radius={50} />
+            <FileButton onChange={handleAvatar} accept="image/jpeg, image/png, image/webp">
+              {(props) => <Button variant="default" {...props}>Change Photo</Button>}
+            </FileButton>
             <TextInput label="Display Name" {...field('displayName')} />
             <TextInput label="Email" {...field('email')} />
             <TextInput label="City" {...field('city')} />
