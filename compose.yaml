@@ -1,0 +1,21 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      ConnectionStrings__Default: Data Source=/data/app.db
+      Storage__Path: /data/uploads
+      DataProtection__KeysPath: /data/keys
+      MigrateOnStartup: "true"
+    volumes:
+      - appdata:/data
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  appdata:
