@@ -3,7 +3,7 @@ services:
     build: ./backend
     environment:
       ConnectionStrings__Default: Data Source=/data/app.db
-      Storage__Path: /data/uploads
+      Storage__ConnectionString: ${AZURE_STORAGE_CONNECTION_STRING:?required}
       DataProtection__KeysPath: /data/keys
       MigrateOnStartup: "true"
     volumes:

@@ -7,6 +7,7 @@ using FurGather.Api.Dtos;
 using FurGather.Core.Services.Storage;
 using FurGather.Core.Services.Interfaces;
 using FurGather.Core.Services;
+using Azure.Storage.Blobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,12 +22,16 @@ builder.Services.AddAuthentication();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-if(builder.Environment.IsDevelopment()){
-    builder.Services.AddSingleton<IPhotoStorage>(
-        new LocalPhotoStorage(Path.Combine(builder.Environment.ContentRootPath, "uploads")));
-
-    builder.Services.AddScoped<IEventsService, EventsService>();
+var blobConnection = builder.Configuration["Storage:ConnectionString"];
+if(!string.IsNullOrEmpty(blobConnection)){
+    var container = new BlobContainerClient(blobConnection, builder.Configuration["Storage:Container"] ?? "photos");
+    builder.Services.AddSingleton<IPhotoStorage>(new AzureBlobPhotoStorage(container));
+} else {
+    var path = builder.Configuration["Storage:Path"] ?? Path.Combine(builder.Environment.ContentRootPath, "uploads");
+    builder.Services.AddSingleton<IPhotoStorage>(new LocalPhotoStorage(path));
 }
+
+builder.Services.AddScoped<IEventsService, EventsService>();
 
 var app = builder.Build();
 
