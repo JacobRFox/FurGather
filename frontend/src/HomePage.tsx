@@ -10,17 +10,14 @@ export default function HomePage({ user, onLogout }: Props) {
     <>
     <HeaderMegaMenu user={user} onLogOut={onLogout} onLogIn={() => {}} onSignUp={() => {} }/>
     <HeroContentLeft/>
-    <Container size="md">
-      <SimpleGrid>
-        <Grid pt={30}>
-          <Grid.Col span={6}>
-            <h1>Host an event!</h1>
-            <Skeleton height={100}></Skeleton>
-          </Grid.Col> 
-          <Grid.Col span={6}>
-            <Skeleton height={100}></Skeleton>
-          </Grid.Col>
-        </Grid>
+    <Container size="lg">
+      
+      <h1>Events Near //InsertHere//</h1>
+      <SimpleGrid cols={4}>
+           <Skeleton height={300} radius="md" animate={false} /> 
+           <Skeleton height={300} radius="md" animate={false} />
+           <Skeleton height={300} radius="md" animate={false} />
+           <Skeleton height={300} radius="md" animate={false} />
       </SimpleGrid>
     </Container>
     </>

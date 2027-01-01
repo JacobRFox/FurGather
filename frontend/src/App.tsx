@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { getCurrentUser, logout, type Profile} from './api/auth'
+import { Layout } from './components/Layout'
 import { Navigate, Route, Routes } from 'react-router'
 import LoginPage from './LoginPage'
 import HomePage from './HomePage'
@@ -18,26 +19,28 @@ function App() {
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={<HomePage user={user} onLogout={() => logout().then(() => setUser(null))} />}
-      />
-      <Route
-        path="/login"
-        element={
-          user ? <Navigate to="/" replace />
-          : <LoginPage onSignedIn={() => getCurrentUser().then(setUser)} />
-        } />
+      <Route element={<Layout />}>
+        <Route
+          path="/"
+          element={<HomePage user={user} onLogout={() => logout().then(() => setUser(null))} />}
+        />
+        <Route
+          path="/login"
+          element={
+            user ? <Navigate to="/" replace />
+            : <LoginPage onSignedIn={() => getCurrentUser().then(setUser)} />
+          } />
         <Route 
           path='/events'
           element={
             <EventsPage/>
           }/>
-          <Route
+        <Route
           path='/profile'
           element={
             <ProfilePage profile={user!} onSaved={()=> getCurrentUser().then(setUser)} />
           }/>
+        </Route>
     </Routes>
   )
 
