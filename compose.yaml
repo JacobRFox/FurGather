@@ -2,12 +2,15 @@ services:
   api:
     build: ./backend
     environment:
-      ConnectionStrings__Default: Data Source=/data/app.db
+      ConnectionStrings__Default: Host=db;Database=furgather;Username=furgather;Password=${POSTGRES_PASSWORD}
       Storage__ConnectionString: ${AZURE_STORAGE_CONNECTION_STRING:?required}
       DataProtection__KeysPath: /data/keys
       MigrateOnStartup: "true"
     volumes:
       - appdata:/data
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
   web:
     build: ./frontend
@@ -16,6 +19,22 @@ services:
     depends_on:
       - api
     restart: unless-stopped
-
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: furgather
+      POSTGRES_USER: furgather
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "furgather"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
 volumes:
   appdata:
+  pgdata:
