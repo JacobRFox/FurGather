@@ -8,9 +8,8 @@ type Props = { user: Profile | null; onLogout: () => void };
 export default function HomePage({ user, onLogout }: Props) {
   return (
     <>
-    <HeaderMegaMenu user={user} onLogOut={onLogout} onLogIn={() => {}} onSignUp={() => {} }/>
     <HeroContentLeft/>
-    <Container size="lg">
+    <Container size="xl">
       
       <h1>Events Near //InsertHere//</h1>
       <SimpleGrid cols={4}>

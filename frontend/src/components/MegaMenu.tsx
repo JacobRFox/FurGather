@@ -14,6 +14,7 @@ import {
   Button,
   Center,
   Collapse,
+  Container,
   Divider,
   Drawer,
   Group,
@@ -92,6 +93,7 @@ export function HeaderMegaMenu({user, onLogOut}: Props) {
   return (
     <Box pb={0}>
       <header className={classes.header}>
+        <Container size="xl">
         <Group justify="space-between" h="100%">
           <h1>
             FurGather
@@ -173,6 +175,7 @@ export function HeaderMegaMenu({user, onLogOut}: Props) {
             aria-label="Toggle navigation"
           />
         </Group>
+        </Container>
       </header>
 
       <Drawer

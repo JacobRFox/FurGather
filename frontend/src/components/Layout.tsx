@@ -1,9 +1,14 @@
 import { Box, Container, Flex, Text } from '@mantine/core';
 import { Outlet } from 'react-router';
+import { HeaderMegaMenu } from './MegaMenu';
+import type { Profile } from '../api/auth.ts';
 
-export function Layout(){
+type Props = { user: Profile | null; onLogout: () => void };
+
+export function Layout({ user, onLogout }: Props) {
   return(
-    <Flex direction="column" mih="100vh">
+    <Flex direction="column" mih="100vh">  
+      <HeaderMegaMenu user={user} onLogOut={onLogout} onLogIn={() => {}} onSignUp={() => {} }/>
       <Box component="main" flex={1}>
         <Outlet />
       </Box>

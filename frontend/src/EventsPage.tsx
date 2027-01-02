@@ -1,5 +1,8 @@
 import { createEvent, getEvents, type EventSummary } from './api/events'
 import { useEffect, useState } from 'react'
+import { EventsMap } from './components/EventsSearchMap'
+import { APIProvider } from '@vis.gl/react-google-maps'
+import { PlaceAutocomplete } from './components/PlaceAutoComplete'
 
 export default function EventsPage() {
 
@@ -34,34 +37,38 @@ export default function EventsPage() {
     }
 
   }
-  
+  const [placeId, setPlaceId] = useState<string | null>(null);
 
   return ( <>
-          {error && <p role="alert">{error}</p>}
-          {events.length === 0 && <p>No events found</p>}
-          {  events.map((event) => (
-             <div key={event.id}>
-                 <h2>{event.title}</h2>
-                 <p>{event.description}</p>
-                 <p>{event.startTimeUtc}</p>
-             </div> )
-           )
-          }
-          <form onSubmit={(e) => {
-            e.preventDefault()
-            handleCreateEvent(e.currentTarget)
-        }}>
-            <input name="title" placeholder="Title" />
-            <input name="description" placeholder="Description" />
-            <input name="startTime" type="datetime-local" placeholder="Start Time" />
-            <input name="endTime" type="datetime-local" placeholder="End Time" />
-            <input name="venueName" placeholder="Venue Name" />
-            <input name="address" placeholder="Address" />
-            <input name="capacity" placeholder="Capacity" />
-            <input name="minimumAge" placeholder="Minimum Age" />
+          <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_KEY}>
+            <EventsMap/>
+            {error && <p role="alert">{error}</p>}
+            {events.length === 0 && <p>No events found</p>}
+            {  events.map((event) => (
+               <div key={event.id}>
+                   <h2>{event.title}</h2>
+                   <p>{event.description}</p>
+                   <p>{event.startTimeUtc}</p>
+              </div> )
+            )
+            }
+            <form onSubmit={(e) => {
+              e.preventDefault()
+              handleCreateEvent(e.currentTarget)
+            }}>
+              <input name="title" placeholder="Title" />
+              <input name="description" placeholder="Description" />
+              <input name="startTime" type="datetime-local" placeholder="Start Time" />
+              <input name="endTime" type="datetime-local" placeholder="End Time" />
+              <input name="venueName" placeholder="Venue Name" />
+              <PlaceAutocomplete placeholder="Address" onSelect={(place) => { setPlaceId(place.id)}}/>
+              <input name="address" placeholder="Address" />
+              <input name="capacity" placeholder="Capacity" />
+              <input name="minimumAge" placeholder="Minimum Age" />
 
-            <button type="submit">Create Event</button>
-        </form>
+              <button type="submit">Create Event</button>
+          </form>
+        </APIProvider>
 
   </>
        )
